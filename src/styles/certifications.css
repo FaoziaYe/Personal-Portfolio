@@ -1,0 +1,715 @@
+/* =========================
+   Certifications Section
+========================= */
+
+.certifications-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 5vw, 5rem);
+  scroll-margin-top: 2rem;
+}
+
+/* Section heading */
+
+.certifications-heading {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.certifications-eyebrow {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.certifications-heading h2 {
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+}
+
+.certifications-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--accent);
+}
+
+.certifications-decoration span {
+  width: 65px;
+  height: 1px;
+  background: currentColor;
+}
+
+.certifications-decoration svg {
+  width: 28px;
+  height: 28px;
+}
+
+.certifications-introduction {
+  max-width: 750px;
+  margin: 1.5rem auto;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   Credential Statistics
+========================= */
+
+.certifications-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 1rem;
+  margin-bottom: 3rem;
+}
+
+.certification-summary-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.certification-summary-item svg {
+  width: 30px;
+  height: 30px;
+  color: var(--accent);
+  stroke-width: 1.5;
+}
+
+.certification-summary-item strong {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.certification-summary-item span {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* =========================
+   Category Filters
+========================= */
+
+.certifications-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 3rem;
+}
+
+.certifications-filter {
+  min-height: 44px;
+  padding: 0.75rem 1.5rem;
+  background: var(--surface);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.certifications-filter:hover {
+  border-color: var(--accent);
+  text-decoration: underline;
+}
+
+.certifications-filter[aria-pressed="true"] {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+}
+
+/* =========================
+   Credential Cards
+========================= */
+
+.certifications-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.credential-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+
+  transition:
+    background-color var(--transition-normal) var(--transition-easing),
+    border-color var(--transition-normal) var(--transition-easing),
+    box-shadow var(--transition-normal) var(--transition-easing);
+}
+
+.credential-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(117, 68, 88, 0.1);
+}
+
+/* =========================
+   Certificate Images
+========================= */
+
+.credential-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  padding: 1.25rem;
+  background: var(--background);
+  border-bottom: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.credential-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.credential-image-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  color: var(--accent);
+  text-align: center;
+}
+
+.credential-image-placeholder svg {
+  width: 72px;
+  height: 72px;
+  stroke-width: 1;
+}
+
+.credential-image-placeholder span {
+  font-family: Georgia, serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+/* =========================
+   Card Content
+========================= */
+
+.credential-card-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.credential-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.credential-type {
+  padding: 0.35rem 0.75rem;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.credential-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.credential-status svg {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.credential-card h3 {
+  color: var(--accent);
+  font-size: 1.5rem;
+  line-height: 1.35;
+  margin: 0 0 0.75rem;
+}
+
+.credential-issuer {
+  color: var(--text-primary);
+  font-weight: 600;
+  margin: 0 0 0.25rem;
+}
+
+.credential-platform {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0 0 0.75rem;
+}
+
+.credential-date {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  margin: 0.75rem 0;
+}
+
+.credential-date svg {
+  width: 17px;
+  height: 17px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.credential-description {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  margin: 0.75rem 0 1.5rem;
+}
+
+/* =========================
+   Card Actions
+========================= */
+
+.credential-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.credential-details-button,
+.credential-verify-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 0.25rem;
+  background: transparent;
+  color: var(--accent);
+  border: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.credential-details-button:hover,
+.credential-verify-button:hover {
+  text-decoration: underline;
+}
+
+.credential-details-button svg,
+.credential-verify-button svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* =========================
+   Credential Details Dialog
+========================= */
+
+.credential-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(1000px, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.25);
+}
+
+.credential-dialog::backdrop {
+  background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.credential-dialog[open]::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.credential-dialog.is-closing::backdrop {
+  background: transparent;
+}
+
+@starting-style {
+  .credential-dialog[open]::backdrop {
+    background: transparent;
+  }
+}
+
+/* Dialog header */
+
+.credential-dialog-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.credential-dialog-heading {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.credential-dialog-heading > div:last-child {
+  min-width: 0;
+}
+
+.credential-dialog-icon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.credential-dialog-icon svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.5;
+}
+
+.credential-dialog-category {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.credential-dialog-header h2 {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  line-height: 1.3;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.credential-dialog-close {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.credential-dialog-close:hover {
+  border-color: var(--accent);
+}
+
+.credential-dialog-content {
+  padding: clamp(1.25rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+/* Enlarged certificate */
+
+.credential-image-full {
+  aspect-ratio: auto;
+  height: auto;
+  padding: 1rem;
+  margin-bottom: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.credential-image-full img {
+  width: 100%;
+  height: auto;
+  max-height: 75vh;
+  object-fit: contain;
+}
+
+/* =========================
+   Credential Information
+========================= */
+
+.credential-information,
+.credential-about,
+.credential-skills-section {
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.credential-information h3,
+.credential-about h3,
+.credential-skills-section h3,
+.credential-verification h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-size: 1.5rem;
+  margin: 0 0 1rem;
+}
+
+.credential-information h3 svg,
+.credential-about h3 svg,
+.credential-skills-section h3 svg,
+.credential-verification h3 svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.credential-information dl {
+  display: grid;
+  grid-template-columns: minmax(0, 200px) minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+
+.credential-information dt {
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.credential-information dd {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.credential-about p {
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* =========================
+   Related Skills
+========================= */
+
+.credential-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.credential-skills li {
+  padding: 0.5rem 1rem;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* =========================
+   Credential Verification
+========================= */
+
+.credential-verification {
+  padding: 1.5rem;
+  margin-top: 2rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.credential-verification p {
+  color: var(--text-secondary);
+  margin: 0 0 1rem;
+}
+
+.credential-verification-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0.75rem 1.25rem;
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: 50px;
+  font-weight: 600;
+}
+
+.credential-verification-link svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Dialog footer */
+
+.credential-dialog-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 1.25rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.credential-close-button {
+  min-height: 44px;
+  padding: 0.75rem 1.75rem;
+  background: var(--accent);
+  color: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* =========================
+   Accessibility
+========================= */
+
+:root[data-contrast="high"] :is(
+  .certification-summary-item,
+  .certifications-filter,
+  .credential-card,
+  .credential-type,
+  .credential-dialog,
+  .credential-dialog-icon,
+  .credential-dialog-close,
+  .credential-image-full,
+  .credential-skills li,
+  .credential-verification
+) {
+  border: 2px solid var(--text-primary);
+}
+
+:root[data-distraction="free"] .certifications-decoration {
+  display: none;
+}
+
+:root[data-motion="reduced"] .credential-dialog::backdrop {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credential-dialog::backdrop {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .certifications-filter[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .credential-verification-link,
+  .credential-close-button {
+    border: 2px solid ButtonText;
+  }
+}
+
+/* =========================
+   Responsive Layout
+========================= */
+
+@media (max-width: 75rem) {
+  .certifications-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .certifications-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .credential-card-content {
+    padding: 1.25rem;
+  }
+
+  .credential-dialog {
+    border-radius: 16px;
+  }
+
+  .credential-dialog-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 30rem) {
+  .certifications-filter {
+    width: 100%;
+  }
+
+  .credential-dialog-icon {
+    display: none;
+  }
+
+  .credential-information dl {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .credential-information dd {
+    margin-bottom: 0.75rem;
+  }
+
+  .credential-verification-link,
+  .credential-close-button {
+    width: 100%;
+  }
+
+  .credential-dialog-footer {
+    padding: 1rem;
+  }
+
+  .credential-image {
+    padding: 0.75rem;
+  }
+}

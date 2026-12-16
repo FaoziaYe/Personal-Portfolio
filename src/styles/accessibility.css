@@ -1,0 +1,247 @@
+
+/* ========================================
+   FAOZIA'S SECRET GARDEN
+   Accessibility Settings
+======================================== */
+
+/* Accessibility trigger */
+
+.accessibility-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 44px;
+  padding: 0.65rem 1rem;
+
+  background: var(--surface);
+  color: var(--accent);
+
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-small);
+
+  font-weight: 600;
+}
+
+/* ========================================
+   ACCESSIBILITY MODAL
+======================================== */
+
+.accessibility-panel {
+  position: fixed;
+  inset: 0;
+  width: min(32rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  overflow-y: auto;
+
+  background: var(--surface);
+  color: var(--text-primary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-medium);
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.18);
+
+  transition:
+    background-color var(--transition-normal) ease,
+    color var(--transition-normal) ease,
+    border-color var(--transition-normal) ease;
+}
+
+.accessibility-panel::backdrop {
+  background: rgba(0, 0, 0, 0);
+  transition: background-color 180ms ease;
+}
+
+.accessibility-panel[open]::backdrop {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+.accessibility-panel.is-closing::backdrop {
+  background: rgba(0, 0, 0, 0);
+}
+
+@starting-style {
+  .accessibility-panel[open]::backdrop {
+    background: rgba(0, 0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accessibility-panel::backdrop {
+    transition: none;
+  }
+}
+
+:root[data-motion="reduced"] .accessibility-panel::backdrop {
+  transition: none;
+}
+
+/* Panel header */
+
+.accessibility-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.accessibility-header h2 {
+  margin: 0;
+  color: var(--accent);
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.accessibility-close {
+  flex-shrink: 0;
+
+  background: transparent;
+  color: var(--text-primary);
+
+  border: 1px solid var(--border);
+  border-radius: var(--radius-small);
+
+  font-size: 1.5rem;
+}
+
+#accessibility-description {
+  margin-top: 1rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* ========================================
+   SETTINGS GROUPS
+======================================== */
+
+.accessibility-group {
+  min-width: 0;
+  margin: 1.25rem 0;
+  padding: 1rem 0;
+
+  border: 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.accessibility-group legend {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.font-size-options,
+.theme-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+
+  min-height: 44px;
+  padding: 0.5rem;
+
+  cursor: pointer;
+}
+
+/* Native form controls */
+
+.accessibility-panel input[type="radio"],
+.accessibility-panel input[type="checkbox"] {
+  width: 1.25rem;
+  height: 1.25rem;
+
+  flex-shrink: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+/* ========================================
+   INDIVIDUAL SETTINGS
+======================================== */
+
+.accessibility-setting {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 0;
+}
+
+.accessibility-setting input {
+  margin-top: 0.3rem;
+}
+
+.accessibility-setting label {
+  display: inline-flex;
+  align-items: center;
+
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.accessibility-setting p {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.accessibility-note {
+  padding: 0.75rem;
+
+  border: 1px solid var(--accent);
+  border-radius: var(--radius-small);
+
+  font-size: 0.875rem;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.accessibility-reset,
+.accessibility-done {
+  width: 100%;
+  padding: 0.75rem;
+  margin-top: 0.75rem;
+
+  border: 2px solid var(--accent);
+  border-radius: var(--radius-small);
+
+  font-weight: 600;
+}
+
+.accessibility-reset {
+  background: transparent;
+  color: var(--accent);
+}
+
+.accessibility-done {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+/* ========================================
+   LINK PREFERENCES
+======================================== */
+
+:root[data-links="default"] a {
+  text-decoration: none;
+}
+
+:root[data-links="default"] a:hover,
+:root[data-links="default"] a:focus-visible {
+  text-decoration: underline;
+}
+
+/* ========================================
+   DISTRACTION-FREE MODE
+======================================== */
+
+:root[data-distraction="free"] .decorative-environment {
+  display: none !important;
+}

@@ -1,0 +1,568 @@
+/* =========================
+   Education Section
+========================= */
+
+.education-section {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 5vw, 5rem);
+  scroll-margin-top: 2rem;
+}
+
+.education-heading {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.education-eyebrow {
+  color: var(--accent);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+
+.education-heading h2 {
+  color: var(--accent);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  margin: 0;
+}
+
+.education-decoration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  color: var(--accent);
+}
+
+.education-decoration span {
+  width: 65px;
+  height: 1px;
+  background: currentColor;
+}
+
+.education-decoration svg {
+  width: 28px;
+  height: 28px;
+}
+
+.education-introduction {
+  max-width: 750px;
+  margin: 1.5rem auto;
+  color: var(--text-secondary);
+}
+
+/* =========================
+   Education Grid
+========================= */
+
+.education-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.education-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+
+  transition:
+    background-color var(--transition-normal) var(--transition-easing),
+    border-color var(--transition-normal) var(--transition-easing);
+}
+
+/* =========================
+   Education Card Header
+========================= */
+
+.education-card-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.education-icon {
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+}
+
+.education-icon svg {
+  width: 38px;
+  height: 38px;
+  stroke-width: 1.5;
+}
+
+.education-card-heading {
+  flex: 1;
+  min-width: 0;
+}
+
+.education-degree-type {
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 0.5rem;
+}
+
+.education-card-heading h3 {
+  color: var(--accent);
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.3;
+  margin: 0 0 0.75rem;
+}
+
+.education-degree {
+  color: var(--text-primary);
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.education-location {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.education-location svg {
+  width: 18px;
+  height: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.education-program {
+  display: inline-block;
+  padding: 0.4rem 0.85rem;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* =========================
+   Undergraduate Statistics
+========================= */
+
+.education-statistics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-bottom: 1.75rem;
+}
+
+.education-statistic {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.25rem 0.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.education-statistic svg {
+  width: 26px;
+  height: 26px;
+  color: var(--accent);
+  stroke-width: 1.5;
+}
+
+.education-statistic strong {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.65rem);
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+
+.education-statistic span {
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.education-description {
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin: 0 0 1.5rem;
+}
+
+/* =========================
+   Graduate Credit Progress
+========================= */
+
+.graduate-progress {
+  padding: 1.5rem;
+  margin-bottom: 1.75rem;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.graduate-progress-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.graduate-progress-header label {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.graduate-progress-header strong {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 1.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.graduate-progress-bar {
+  display: block;
+  width: 100%;
+  height: 12px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  overflow: hidden;
+  accent-color: var(--accent);
+}
+
+.graduate-progress-bar::-webkit-progress-bar {
+  background: var(--surface);
+  border-radius: 50px;
+}
+
+.graduate-progress-bar::-webkit-progress-value {
+  background: var(--accent);
+  border-radius: 50px;
+}
+
+.graduate-progress-bar::-moz-progress-bar {
+  background: var(--accent);
+  border-radius: 50px;
+}
+
+.graduate-progress p {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  margin: 0.85rem 0 0;
+}
+
+.graduate-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin: 0 0 1.5rem;
+  background: var(--background);
+  color: var(--text-secondary);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.9rem;
+}
+
+.graduate-status svg {
+  width: 20px;
+  height: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+}
+
+/* =========================
+   Coursework & Skills
+========================= */
+
+.education-coursework {
+  padding-top: 1.5rem;
+  margin-top: auto;
+  border-top: 1px solid var(--border);
+}
+
+.education-coursework h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 1.25rem;
+  margin: 0 0 1.25rem;
+}
+
+.education-coursework h4 svg {
+  width: 23px;
+  height: 23px;
+  flex-shrink: 0;
+}
+
+.education-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.education-tags li {
+  max-width: 100%;
+  padding: 0.45rem 0.85rem;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* =========================
+   Campus Involvement
+========================= */
+
+.campus-activities {
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.campus-activities-heading {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.campus-activities-heading h3 {
+  color: var(--accent);
+  font-size: clamp(1.75rem, 3vw, 2.75rem);
+  margin: 0 0 1rem;
+}
+
+.campus-activities-heading > p:last-child {
+  max-width: 700px;
+  margin: 0 auto;
+  color: var(--text-secondary);
+}
+
+.campus-activities-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.campus-activity-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow-wrap: anywhere;
+
+  transition:
+    background-color var(--transition-normal) var(--transition-easing),
+    border-color var(--transition-normal) var(--transition-easing),
+    box-shadow var(--transition-normal) var(--transition-easing);
+}
+
+.campus-activity-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 8px 24px rgba(117, 68, 88, 0.08);
+}
+
+.campus-activity-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  background: var(--background);
+  color: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  margin-bottom: 1.25rem;
+}
+
+.campus-activity-icon svg {
+  width: 30px;
+  height: 30px;
+  stroke-width: 1.5;
+}
+
+.campus-activity-heading h4 {
+  color: var(--accent);
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  margin: 0 0 0.5rem;
+}
+
+.campus-activity-role {
+  color: var(--text-primary);
+  font-weight: 600;
+  font-size: 1rem;
+  margin: 0 0 0.5rem;
+}
+
+.campus-activity-period {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  margin: 0 0 0.75rem;
+}
+
+.campus-activity-period svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.campus-activity-description {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin: 0.75rem 0 1.5rem;
+}
+
+.campus-activity-card .education-tags {
+  margin-top: auto;
+}
+
+/* =========================
+   Accessibility
+========================= */
+
+:root[data-contrast="high"] :is(
+  .education-card,
+  .education-icon,
+  .education-statistic,
+  .education-program,
+  .graduate-progress,
+  .graduate-progress-bar,
+  .education-tags li,
+  .campus-activity-card,
+  .campus-activity-icon
+) {
+  border: 2px solid var(--text-primary);
+}
+
+:root[data-contrast="high"] .graduate-status {
+  border: 2px solid var(--text-primary);
+}
+
+:root[data-distraction="free"] .education-decoration {
+  display: none;
+}
+
+:root[data-motion="reduced"] :is(
+  .education-card,
+  .campus-activity-card
+) {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .education-card,
+  .campus-activity-card {
+    transition: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .graduate-progress-bar {
+    appearance: auto;
+    -webkit-appearance: auto;
+    forced-color-adjust: auto;
+  }
+
+  .education-card,
+  .campus-activity-card {
+    border: 2px solid CanvasText;
+  }
+}
+
+/* =========================
+   Responsive Layout
+========================= */
+
+@media (max-width: 80rem) {
+  .campus-activities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 64rem) {
+  .education-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 36rem) {
+  .education-card-header {
+    flex-direction: column;
+  }
+
+  .education-statistics {
+    grid-template-columns: 1fr;
+  }
+
+  .campus-activities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .education-icon {
+    width: 56px;
+    height: 56px;
+  }
+
+  .education-icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .graduate-progress {
+    padding: 1rem;
+  }
+
+  .education-card,
+  .campus-activity-card {
+    padding: 1.25rem;
+  }
+}

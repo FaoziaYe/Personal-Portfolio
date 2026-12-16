@@ -1,0 +1,278 @@
+
+/* ========================================
+   FAOZIA'S SECRET GARDEN
+   Interactive Garden Environment
+======================================== */
+
+/* ========================================
+   ENVIRONMENT CONTAINER
+======================================== */
+
+.garden-environment {
+  --night-progress: 0;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  isolation: isolate;
+}
+
+/* ========================================
+   ENVIRONMENT LAYERS
+======================================== */
+
+.garden-background,
+.garden-overlay,
+.water-layer,
+.koi-layer,
+.petal-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.garden-background {
+  z-index: 0;
+}
+
+.water-layer {
+  z-index: 1;
+}
+
+.koi-layer {
+  z-index: 2;
+}
+
+.garden-overlay {
+  z-index: 4;
+}
+
+.petal-layer {
+  z-index: 5;
+}
+
+/* ========================================
+   DAY AND NIGHT BACKGROUNDS
+======================================== */
+
+.garden-background {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.garden-background-day {
+  background-image: url("/images/garden-day-clean.png");
+  opacity: 1;
+}
+
+.garden-background-night {
+  background-image: url("/images/garden-night.png");
+  opacity: var(--night-progress);
+}
+
+/* ========================================
+   READABILITY OVERLAYS
+======================================== */
+
+.garden-overlay-day {
+  background: linear-gradient(
+    90deg,
+    rgba(20, 18, 16, 0.88) 0%,
+    rgba(20, 18, 16, 0.72) 28%,
+    rgba(20, 18, 16, 0.35) 50%,
+    rgba(20, 18, 16, 0.08) 100%
+  );
+
+  opacity: calc(1 - var(--night-progress));
+}
+
+.garden-overlay-night {
+  background: linear-gradient(
+    90deg,
+    rgba(8, 14, 24, 0.85) 0%,
+    rgba(8, 14, 24, 0.65) 28%,
+    rgba(8, 14, 24, 0.25) 50%,
+    rgba(8, 14, 24, 0.05) 100%
+  );
+
+  opacity: var(--night-progress);
+}
+
+/* ========================================
+   ANIMATION CONTAINERS
+======================================== */
+
+.water-ripple-canvas,
+.koi-animation,
+.cherry-blossoms {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.water-ripple-canvas canvas,
+.koi-animation canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ========================================
+   ANIMATED KOI FISH
+======================================== */
+
+.koi-animation canvas {
+  filter: saturate(0.85) blur(0.35px);
+}
+
+/* ========================================
+   FALLING CHERRY BLOSSOMS
+======================================== */
+
+.falling-blossom {
+  position: absolute;
+  top: -40px;
+  pointer-events: none;
+
+  animation: blossom-fall
+    var(--fall-duration)
+    linear
+    var(--fall-delay)
+    infinite;
+
+  will-change: transform;
+}
+
+.blossom-sway {
+  width: 100%;
+  height: 100%;
+
+  animation: blossom-sway
+    5s
+    ease-in-out
+    var(--fall-delay)
+    infinite alternate;
+}
+
+.falling-blossom svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+
+  filter:
+    brightness(calc(1 - var(--night-progress) * 0.35))
+    saturate(calc(1 - var(--night-progress) * 0.2));
+}
+
+/* Falling and rotating */
+
+@keyframes blossom-fall {
+  0% {
+    transform:
+      translate3d(0, 0, 0)
+      rotate(0deg);
+  }
+
+  100% {
+    transform:
+      translate3d(
+        var(--wind-drift),
+        calc(100svh + 80px),
+        0
+      )
+      rotate(var(--petal-rotation));
+  }
+}
+
+/* Gentle wind and fluttering */
+
+@keyframes blossom-sway {
+  0% {
+    transform:
+      translateX(-15px)
+      rotateY(0deg)
+      rotateZ(-15deg);
+  }
+
+  50% {
+    transform:
+      translateX(20px)
+      rotateY(65deg)
+      rotateZ(10deg);
+  }
+
+  100% {
+    transform:
+      translateX(-10px)
+      rotateY(140deg)
+      rotateZ(-5deg);
+  }
+}
+
+/* ========================================
+   FLOATING CHERRY BLOSSOM PETALS
+======================================== */
+
+.floating-petals {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+/* Hide decorative environments */
+
+:root:is(
+  [data-contrast="high"],
+  [data-distraction="free"]
+) .garden-environment {
+  display: none;
+}
+
+/* Keep the static garden in reduced motion */
+
+:root[data-motion="reduced"] :is(
+  .water-layer,
+  .koi-layer,
+  .petal-layer
+) {
+  display: none;
+}
+
+/* Respect operating system preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .water-layer,
+  .koi-layer,
+  .petal-layer {
+    display: none;
+  }
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
+
+@media (max-width: 768px) {
+  .garden-overlay-day {
+    background: rgba(20, 18, 16, 0.82);
+  }
+
+  .garden-overlay-night {
+    background: rgba(8, 14, 24, 0.82);
+  }
+
+  /* Reduce animation workload on mobile */
+
+  .falling-blossom:nth-child(n + 19) {
+    display: none;
+  }
+}
