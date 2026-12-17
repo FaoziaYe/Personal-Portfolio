@@ -50,7 +50,7 @@ export default function Footer() {
           </a>
 
           <a
-            href="YOUR_LINKEDIN_PROFILE_URL"
+            href="https://www.linkedin.com/in/faozia-coulibaly-8526b02bb/"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn profile (opens in a new tab)"
