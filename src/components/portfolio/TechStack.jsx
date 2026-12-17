@@ -1,4 +1,3 @@
-
 const technologies = [
   { name: "Python", icon: "python" },
   { name: "Java", icon: "java" },
@@ -7,7 +6,11 @@ const technologies = [
   { name: "PostgreSQL", icon: "postgresql" },
   { name: "PHP", icon: "php" },
   { name: "GitHub", icon: "github" },
-  { name: "Wireshark", icon: "wireshark" },
+  {
+    name: "Wireshark",
+    icon: "https://api.iconify.design/simple-icons/wireshark.svg?color=%231679A7",
+    custom: true,
+  },
 ];
 
 export default function TechStack() {
@@ -28,7 +31,11 @@ export default function TechStack() {
             title={technology.name}
           >
             <img
-              src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technology.icon}/${technology.icon}-original.svg`}
+              src={
+                technology.custom
+                  ? technology.icon
+                  : `https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${technology.icon}/${technology.icon}-original.svg`
+              }
               alt=""
               width="36"
               height="36"
