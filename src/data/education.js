@@ -7,7 +7,7 @@ export const education = {
 
   graduation: "Spring 2027",
 
-  gpa: "3.78",
+  gpa: "3.70",
 
   status: "In Progress",
 

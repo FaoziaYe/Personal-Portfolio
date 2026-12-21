@@ -35,7 +35,7 @@ const achievements = [
   },
   {
     label: "GPA",
-    value: "3.78",
+    value: "3.70",
     icon: GraduationCap,
     href: "/education",
   },

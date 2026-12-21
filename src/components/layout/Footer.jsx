@@ -22,6 +22,9 @@ export default function Footer() {
   function closeAccessibility() {
     dialogRef.current?.close();
   }
+  const pageTitles = {
+  "/": "Home",
+};
 
   return (
     <footer className="site-footer">
@@ -78,7 +81,7 @@ export default function Footer() {
             Accessibility Statement
           </button>
 
-          <Link to="/">
+          <Link to="/" aria-label={`Back to ${pageTitles[window.location.pathname] || "Home"}`}>
             Back to Top
             <ArrowUp size={16} aria-hidden="true" />
           </Link>
