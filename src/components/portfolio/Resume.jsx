@@ -13,6 +13,19 @@ import "../../styles/resume.css";
 
 const resumeUrl = "/documents/Faozia-Coulibaly-Resume.pdf";
 
+const resumePages = [
+  {
+    src: "/images/resume-preview.png",
+    alt: "Résumé page 1: professional experience, technical skills, and projects",
+    page: 1,
+  },
+  {
+    src: "/images/resume-preview-2.png",
+    alt: "Résumé page 2: education, certifications, and leadership experience",
+    page: 2,
+  },
+];
+
 const focusAreas = [
   { icon: ShieldCheck, label: "Cybersecurity" },
   { icon: Monitor, label: "IT Support & Operations" },
@@ -48,21 +61,33 @@ export default function Resume() {
 
       <div className="resume-grid">
         <div className="resume-preview">
-          <a
-            href={resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="View my full résumé PDF in a new tab"
-          >
-            <img
-              src="/images/resume-preview.png"
-              alt="Preview of my one-page professional résumé"
-              loading="lazy"
-            />
-          </a>
+
+          <div className="resume-pages">
+            {resumePages.map(({ src, alt, page }) => (
+              <figure className="resume-page" key={page}>
+                <a
+                  href={`${resumeUrl}#page=${page}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`View résumé page ${page} in a new tab`}
+                >
+                  <img
+                    src={src}
+                    alt={alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+
+                <figcaption className="resume-page-number">
+                  Page {page} of {resumePages.length}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
 
           <p className="resume-preview-caption">
-            Professional Résumé · PDF · 1 Page
+            Professional Résumé · PDF · 2 Pages
           </p>
         </div>
 
@@ -115,7 +140,7 @@ export default function Resume() {
           </div>
 
           <p className="resume-file-note">
-            PDF document · Available to view or download
+            PDF document · 2 pages · Available to view or download
           </p>
         </div>
       </div>

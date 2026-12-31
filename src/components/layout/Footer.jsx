@@ -1,4 +1,3 @@
-import { Link } from "react-router-dom";
 import { useRef } from "react";
 import {
   Flower2,
@@ -22,9 +21,18 @@ export default function Footer() {
   function closeAccessibility() {
     dialogRef.current?.close();
   }
-  const pageTitles = {
-  "/": "Home",
-};
+
+function handleBackToTop() {
+  const reducedMotion =
+    document.documentElement.dataset.motion === "reduced" ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  window.scrollTo({
+    top: 0,
+    left: 0,
+    behavior: reducedMotion ? "instant" : "smooth",
+  });
+}
 
   return (
     <footer className="site-footer">
@@ -81,10 +89,13 @@ export default function Footer() {
             Accessibility Statement
           </button>
 
-          <Link to="/" aria-label={`Back to ${pageTitles[window.location.pathname] || "Home"}`}>
+          <button
+            type="button"
+            onClick={handleBackToTop}
+            aria-label="Back to top of current page">
             Back to Top
             <ArrowUp size={16} aria-hidden="true" />
-          </Link>
+          </button>
         </div>
 
         <p className="footer-copyright">

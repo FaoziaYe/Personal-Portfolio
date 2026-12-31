@@ -11,6 +11,7 @@ import {
 
 import "../../styles/experience.css";
 
+
 const experiences = [
   {
     id: 1,
@@ -20,18 +21,24 @@ const experiences = [
     period: "January 2026 - Present",
     icon: Monitor,
     responsibilities: [
-      "Provide technical support for classroom technology and audiovisual equipment.",
-      "Troubleshoot computers, projectors, displays, microphones and wireless presentation systems.",
-      "Developed an automated equipment inventory and checkout system using Microsoft Forms, Power Automate, Excel and Teams.",
-      "Support campus events, maintain technical documentation and manage support tickets."
+      "Diagnose and resolve hardware, software and network connectivity issues across 100+ classroom and event technology installations.",
+      "Develop and maintain an automated inventory system for 93 AV assets using Microsoft Forms, Power Automate, Excel and Teams.",
+      "Manage, prioritize and resolve technical support tickets using TopDesk and maintain classroom documentation in Confluence.",
+      "Configure and troubleshoot projectors, mini-PCs, touch panels, digital media presentation systems (DMPS), IP cameras and microphones.",
+      "Support Apple TV and Miracast wireless presentation technologies, perform preventive maintenance and conduct equipment audits.",
+      "Provide real-time technical support during classes and live events, communicate with end users and escalate complex incidents as needed."
     ],
     skills: [
       "IT Support",
-      "Troubleshooting",
+      "Hardware Troubleshooting",
+      "Network Troubleshooting",
       "Power Automate",
       "Microsoft 365",
       "AV Systems",
-      "Ticket Management"
+      "TopDesk",
+      "Confluence",
+      "Incident Escalation",
+      "Technical Documentation"
     ]
   },
   {
@@ -42,7 +49,7 @@ const experiences = [
     period: "April 2026 - Present",
     icon: Users,
     responsibilities: [
-      "Coordinate club communications, meetings and student engagement.",
+      "Manage communications, event coordination and meeting logistics for a 50+ member student organization.",
       "Support technical workshops, coding sessions and professional development events.",
       "Share internship opportunities and career resources with students.",
       "Collaborate with club officers to organize activities and initiatives."
@@ -51,18 +58,20 @@ const experiences = [
       "Leadership",
       "Communication",
       "Event Planning",
-      "Team Collaboration"
+      "Team Collaboration",
+      "Organization"
     ]
   },
   {
     id: 3,
     category: "Professional",
-    title: "Social Media Manager",
+    title: "Social Media Manager (Volunteer)",
     organization: "STEM Her Way",
-    period: "June 2026- September 2026",
+    period: "June 2026 - September 2026",
     icon: Megaphone,
     responsibilities: [
-      "Developed digital content supporting STEM education and awareness.",
+      "Developed digital content promoting STEM education, mentorship and career opportunities.",
+      "Monitored engagement analytics to improve content strategy and digital outreach.",
       "Managed social media communications and content planning.",
       "Supported community engagement and organizational visibility."
     ],
@@ -70,6 +79,7 @@ const experiences = [
       "Social Media Management",
       "Digital Strategy",
       "Content Creation",
+      "Engagement Analytics",
       "Communication"
     ]
   },
@@ -81,58 +91,64 @@ const experiences = [
     period: "June 2026 - Present",
     icon: GraduationCap,
     responsibilities: [
-      "Supported the coordination of STEM educational activities.",
-      "Facilitated hands-on learning experiences for students.",
-      "Encouraged creativity, problem-solving and interest in technology.",
-      "Collaborated with educators to support program activities."
+      "Coordinate youth STEM workshops, curriculum development and program logistics.",
+      "Collaborate with cross-cultural volunteer teams to support educational initiatives.",
+      "Mentor STEM program animators and monitor activity quality and student engagement.",
+      "Encourage creativity, problem-solving and interest in technology through hands-on learning."
     ],
     skills: [
       "STEM Education",
-      "Coordination",
+      "Program Coordination",
+      "Curriculum Development",
       "Mentoring",
+      "Cross-Cultural Collaboration",
       "Problem Solving"
     ]
   },
   {
     id: 5,
     category: "Professional",
-    title: "Peer Assisted Learning Student",
+    title: "Peer Academic Leader, Computer Science",
     organization: "Southern Connecticut State University",
     period: "February 2026 - May 2026",
     icon: BookOpen,
     responsibilities: [
-      "Supported peer learning in computer science.",
-      "Collaborated with students to reinforce course concepts.",
-      "Encouraged problem-solving and collaborative learning."
+      "Facilitated weekly technical problem-solving sessions on programming concepts and data structures.",
+      "Collaborated with students to reinforce computer science course concepts.",
+      "Encouraged problem-solving, critical thinking and collaborative learning."
     ],
     skills: [
       "Computer Science",
-      "Peer Learning",
+      "Programming",
+      "Data Structures",
+      "Peer Mentoring",
+      "Problem Solving",
       "Communication"
     ]
   },
   {
-  id: 6,
-  category: "Professional",
-  title: "STEM Animator",
-  organization: "K'nova - Ouagadougou, Burkina Faso",
-  period: "April 2025 - August 2025",
-  icon: GraduationCap,
-  responsibilities: [
-    "Facilitated interactive STEM activities and educational workshops.",
-    "Introduced students to scientific and technological concepts through hands-on learning.",
-    "Encouraged creativity, curiosity and critical thinking.",
-    "Supported the preparation and delivery of educational activities."
-  ],
-  skills: [
-    "STEM Education",
-    "Workshop Facilitation",
-    "Public Speaking",
-    "Mentoring",
-    "Team Collaboration"
-  ]
-}
+    id: 6,
+    category: "Professional",
+    title: "STEM Program Animator",
+    organization: "K'nova - Ouagadougou, Burkina Faso",
+    period: "April 2025 - August 2025",
+    icon: GraduationCap,
+    responsibilities: [
+      "Facilitated hands-on STEM workshops and educational activities for young learners.",
+      "Introduced students to scientific and technological concepts through interactive learning.",
+      "Encouraged creativity, curiosity and critical thinking.",
+      "Collaborated with program coordinators to prepare and deliver educational activities."
+    ],
+    skills: [
+      "STEM Education",
+      "Workshop Facilitation",
+      "Public Speaking",
+      "Mentoring",
+      "Team Collaboration"
+    ]
+  }
 ];
+
 const experienceOrder = [1, 6, 4, 5, 3, 2];
 
 experiences.sort(

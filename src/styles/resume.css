@@ -271,3 +271,40 @@
     box-sizing: border-box;
   }
 }
+/* Two-page résumé preview */
+
+.resume-pages {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.resume-page {
+  margin: 0;
+  width: 100%;
+  min-width: 0;
+}
+
+.resume-page a {
+  display: block;
+  width: 100%;
+}
+
+.resume-page img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.resume-page-number {
+  margin-top: 0.75rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.resume-grid {
+  align-items: start;
+}
